@@ -4,4 +4,4 @@
 > Amira Belhabib | 
 > Clement Duflot |
 > Damien Rodrigues |
-> Matthieu Scordia |
+> Matthieu Scordia
