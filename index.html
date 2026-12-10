@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Efrei Coffee Shop - coffee, matcha and brewing gear in Toronto. A Vue.js school project.">
+    <title>Efrei Coffee Shop | Coffee &amp; Matcha</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+    <!-- Bootstrap 5 (CSS only) from the CDN
+         We don't need bootstrap.js: Vue opens/closes the menu and the cart (LESSON 6 + 7) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Our own styles AFTER Bootstrap, so they can change it -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- The whole page is inside <div id="app">, so Vue controls everything -->
+    <div id="app" v-cloak>
+
+        <!-- ================= NAVBAR (Bootstrap) ================= -->
+        <nav class="navbar navbar-expand-lg sticky-top site-header">
+            <div class="container">
+                <a href="index.html" class="navbar-brand wordmark">{{ shopName }}</a>
+
+                <div class="d-flex align-items-center gap-2 order-lg-last">
+                    <!-- LESSON 6 - @click opens the cart -->
+                    <button type="button" class="btn cart-button" @click="cartOpen = true">
+                        Cart
+                        <!-- LESSON 7 - the badge turns green when the cart has items -->
+                        <span class="badge ms-1" :class="cart.length > 0 ? 'text-bg-success' : 'text-bg-light'">{{ cart.length }}</span>
+                    </button>
+
+                    <!-- LESSON 6 - @click opens / closes the mobile menu -->
+                    <button type="button" class="navbar-toggler" @click="menuOpen = !menuOpen" aria-label="Menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+
+                <!-- LESSON 7 - Bootstrap shows the menu when it has the "show" class -->
+                <div class="collapse navbar-collapse" :class="{ show: menuOpen }">
+                    <ul class="navbar-nav ms-auto me-lg-4">
+                        <!-- LESSON 5 - v-for over the navigation links -->
+                        <li v-for="link in navLinks" :key="link.href" class="nav-item">
+                            <a class="nav-link" :href="link.href" @click="menuOpen = false">{{ link.label }}</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <!-- ================= HERO: matcha | coffee ================= -->
+            <!-- Clicking a button selects the category in the shop (LESSON 6) -->
+            <section class="split-hero">
+                <div class="hero-panel panel-matcha">
+                    <!-- LESSON 3 - :src binding -->
+                    <img :src="heroMatcha" alt="Matcha being whisked in a bowl">
+                    <div>
+                        <h1 class="hero-word">Matcha</h1>
+                        <p>Ceremonial and latte grade from Uji, plus the bowl and the bamboo whisk.</p>
+                        <a href="#shop" class="btn btn-light btn-lg" @click="setCategory('matcha')">Shop matcha</a>
+                    </div>
+                </div>
+                <div class="hero-panel panel-coffee">
+                    <img :src="heroCoffee" alt="Espresso pouring into a glass">
+                    <div>
+                        <h2 class="hero-word">Coffee</h2>
+                        <p>Single origins and our espresso blend, roasted every week in Toronto.</p>
+                        <a href="#shop" class="btn btn-light btn-lg" @click="setCategory('coffee')">Shop coffee</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Strip under the hero: the club member switch -->
+            <div class="hero-strip">
+                <div class="container d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center">
+                    <!-- LESSON 2 - text interpolation -->
+                    <p>{{ tagline }}</p>
+
+                    <!-- LESSON 11 - v-model on a checkbox (Bootstrap "switch")
+                         LESSON 9 - "premium" is then passed as a prop to every product -->
+                    <div class="form-check form-switch m-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="member" v-model="premium">
+                        <label class="form-check-label" for="member">
+                            <!-- LESSON 4 - v-if / v-else -->
+                            <span v-if="premium"><strong>Club member:</strong> free shipping on everything</span>
+                            <span v-else>I'm an Efrei Coffee Club member</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SHOP ================= -->
+            <section id="shop" class="py-5">
+                <div class="container">
+                    <h2 class="section-title">Shop</h2>
+                    <p class="section-intro mb-4">Beans and matcha to take home, drinks to order at the counter, and the tools to brew.</p>
+
+                    <!-- LESSON 5 + 6 + 7 - one tab per category; the selected one gets the "active" class -->
+                    <div class="category-tabs">
+                        <button v-for="category in categories" :key="category.id" type="button"
+                            class="tab" :class="{ active: activeCategory === category.id }"
+                            @click="setCategory(category.id)">
+                            {{ category.label }}
+                        </button>
+                    </div>
+
+                    <!--
+                        RESPONSIVE GRID with Bootstrap:
+                        2 columns on phones, 3 on laptops (lg), 4 on desktops (xl)
+
+                        LESSON 9 - Components & Props
+                        LESSON 10 - Communicating events
+                        One <product-card> per product (filteredProducts is a computed property, LESSON 8).
+                        We send the product and premium as PROPS,
+                        and we listen to the custom event "add-to-cart" sent by the card.
+                    -->
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 gx-4 gy-5">
+                        <div v-for="product in filteredProducts" :key="product.id" class="col">
+                            <product-card
+                                :product="product"
+                                :premium="premium"
+                                @add-to-cart="addToCart">
+                            </product-card>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= BREW GUIDE ================= -->
+            <section id="brew" class="py-5 brew">
+                <div class="container py-lg-4">
+                    <h2 class="section-title">Brew guide</h2>
+                    <p class="section-intro mb-5">Three recipes to start with.</p>
+                    <div class="row row-cols-1 row-cols-md-3 g-4 g-lg-5">
+                        <!-- LESSON 5 - nested v-for: the guides, then the steps of each guide -->
+                        <div v-for="guide in brewGuides" :key="guide.title" class="col">
+                            <h3 class="h4 mb-3">{{ guide.title }}</h3>
+                            <ol class="brew-steps">
+                                <li v-for="step in guide.steps" :key="step">{{ step }}</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= REVIEWS ================= -->
+            <section id="reviews" class="py-5">
+                <div class="container py-lg-4">
+                    <div class="row g-4 g-lg-5">
+                        <div class="col-lg-8">
+                            <!-- LESSON 9 - the list receives the reviews as a prop -->
+                            <review-list :reviews="reviews"></review-list>
+                        </div>
+                        <div class="col-lg-4">
+                            <!-- Bootstrap "sticky-lg-top": on laptops, the form stays visible when you scroll the reviews
+                                 LESSON 10 + 11 - the form sends "review-submitted" with the new review -->
+                            <div class="sticky-lg-top form-sticky">
+                                <review-form :products="products" @review-submitted="addReview"></review-form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VISIT US (map) ================= -->
+            <section id="visit" class="py-5 visit">
+                <div class="container py-lg-4">
+                    <div class="row g-4 g-lg-5 align-items-center">
+                        <div class="col-lg-4">
+                            <h2 class="section-title mb-3">Visit us</h2>
+                            <p class="fs-5">{{ address }}</p>
+                            <!-- LESSON 5 - v-for on the opening hours -->
+                            <p v-for="line in openingHours" :key="line.days" class="mb-1">
+                                <strong>{{ line.days }}:</strong> {{ line.hours }}
+                            </p>
+                            <p class="mt-3 text-body-secondary">Drinks are made to order at the counter. Online orders can be picked up here too.</p>
+                        </div>
+                        <div class="col-lg-8">
+                            <!-- Bootstrap "ratio" keeps the map in a 16:9 rectangle on every screen
+                                 LESSON 3 - :src binding for the map -->
+                            <div class="ratio ratio-16x9">
+                                <iframe class="map" :src="mapUrl" title="Map of Efrei Coffee Shop in Toronto" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+        <footer id="contact" class="site-footer py-5">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <p class="wordmark">{{ shopName }}</p>
+                        <p>Coffee, matcha and brewing gear.</p>
+                    </div>
+                    <div class="col">
+                        <h4>Visit us</h4>
+                        <p class="mb-1">{{ address }}</p>
+                        <p><a href="#visit">See the map</a></p>
+                    </div>
+                    <div class="col">
+                        <h4>Follow us</h4>
+                        <!-- LESSON 3 - :href binding -->
+                        <p class="mb-1"><a :href="instagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+                        <p class="mb-1"><a href="mailto:hello@efreicoffeeshop.example">hello@efreicoffeeshop.example</a></p>
+                        <p><a href="about.html">About the project</a></p>
+                    </div>
+                </div>
+                <!-- LESSON 8 - currentYear is a computed property -->
+                <p class="small mt-4 mb-0">&copy; {{ currentYear }} {{ shopName }}. Vue.js school project. Photos from Google and Pinterest.</p>
+            </div>
+        </footer>
+
+        <!-- ================= CART (Bootstrap offcanvas) ================= -->
+        <!-- LESSON 4 - v-show: the dark background is only visible when the cart is open -->
+        <div v-show="cartOpen" class="offcanvas-backdrop fade show" @click="cartOpen = false"></div>
+
+        <!-- LESSON 7 - Bootstrap shows the cart when it has the "show" class -->
+        <cart-panel
+            :class="{ show: cartOpen }"
+            :items="cart"
+            @close="cartOpen = false"
+            @remove-from-cart="removeFromCart">
+        </cart-panel>
+    </div>
+
+    <!-- Vue 3 from the CDN (same as in class) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- 1. Create the app -->
+    <script src="js/main.js"></script>
+
+    <!-- 2. Register the components on the app -->
+    <script src="js/components/ProductCard.js"></script>
+    <script src="js/components/CartPanel.js"></script>
+    <script src="js/components/ReviewList.js"></script>
+    <script src="js/components/ReviewForm.js"></script>
+
+    <!-- 3. Mount the app on <div id="app"> -->
+    <script>
+        const mountedApp = app.mount('#app');
+    </script>
+</body>
+
+</html>

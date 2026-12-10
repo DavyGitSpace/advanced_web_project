@@ -1,0 +1,555 @@
+/*
+    Efrei Coffee Shop - styles.css
+    ******************************
+    The layout and the responsive design come from BOOTSTRAP 5
+    (container, row, col, row-cols-*, navbar, offcanvas, form-control...).
+
+    This file is loaded AFTER Bootstrap and gives the shop its own look:
+    - our colors (coffee brown + matcha green) and our fonts
+      (fonts already installed on every computer: Arial Black for the titles, Helvetica / Arial for the text)
+    - a few classes used by Vue with :class
+
+    Bootstrap breakpoints used in our HTML:
+    - sm  >= 576px  (large phones)
+    - md  >= 768px  (tablets)
+    - lg  >= 992px  (laptops)
+    - xl  >= 1200px (desktops)
+*/
+
+/* ---------- 1. Colors, font, Bootstrap variables ---------- */
+:root {
+    --roast: #2a1b14;    /* dark coffee brown: text, coffee panel, footer */
+    --matcha: #7fa83a;   /* matcha green */
+    --foam: #f1f2ec;     /* light background for some sections */
+    --line: #dcdcd3;     /* thin separation lines */
+    --muted: #6d625b;    /* secondary text */
+
+    /* Changing Bootstrap's own variables */
+    --bs-body-bg: #ffffff;
+    --bs-body-color: var(--roast);
+    --bs-body-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --bs-body-line-height: 1.55;
+    --bs-secondary-color: var(--muted);
+    --bs-border-color: var(--line);
+    --bs-border-radius: 4px;
+    --bs-link-color: var(--roast);
+    --bs-link-color-rgb: 42, 27, 20;
+    --bs-link-hover-color: #4d6b1c;
+    --bs-link-hover-color-rgb: 77, 107, 28;
+}
+
+/* Hide the {{ }} until Vue has finished mounting the app */
+[v-cloak] {
+    display: none;
+}
+
+html {
+    scroll-padding-top: 72px; /* the sticky navbar does not hide the section titles */
+}
+
+/* Titles: "Arial Black", a wide and very bold font installed on Windows and Mac */
+h1, h2, h3, .h1, .h2, .h3, .h4, .wordmark {
+    font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--roast);
+}
+
+.section-title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    margin-bottom: 0.25rem;
+}
+
+.section-intro {
+    color: var(--muted);
+    max-width: 36rem;
+}
+
+/* Visible focus for keyboard users */
+:focus-visible {
+    outline: 3px solid var(--matcha);
+    outline-offset: 2px;
+}
+
+/* ---------- 2. Buttons ---------- */
+.btn {
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.btn-dark {
+    --bs-btn-bg: var(--roast);
+    --bs-btn-border-color: var(--roast);
+    --bs-btn-hover-bg: #4a3328;
+    --bs-btn-hover-border-color: #4a3328;
+    --bs-btn-active-bg: #4a3328;
+    --bs-btn-disabled-bg: #b9b2ac;
+    --bs-btn-disabled-border-color: #b9b2ac;
+}
+
+.btn-light {
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: #ffffff;
+    --bs-btn-color: var(--roast);
+    --bs-btn-hover-bg: var(--foam);
+}
+
+/* Added with :class when the product is out of stock (LESSON 7) */
+.btn.disabled-btn {
+    background-color: #b9b2ac;
+    border-color: #b9b2ac;
+    color: #ffffff;
+}
+
+.form-control,
+.form-select {
+    border-radius: 4px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--matcha);
+    box-shadow: 0 0 0 0.2rem rgba(127, 168, 58, 0.3);
+}
+
+.form-check-input:checked {
+    background-color: var(--matcha);
+    border-color: var(--matcha);
+}
+
+/* ---------- 3. Navbar ---------- */
+.site-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    color: var(--roast);
+}
+
+/* the current page / link: underlined in green */
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--roast);
+    text-decoration: underline;
+    text-decoration-color: var(--matcha);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.cart-button {
+    border: 2px solid var(--roast);
+}
+
+/* ---------- 4. Hero: matcha on the left, coffee on the right ---------- */
+.split-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.hero-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 62vh;
+    padding: 2rem 1.5rem;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* The photo fills the panel, behind the text */
+.hero-panel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* A color layer on the photo so the text stays readable */
+.hero-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.panel-matcha::after {
+    background: linear-gradient(to top, rgba(62, 88, 20, 0.92) 0%, rgba(62, 88, 20, 0.35) 55%, rgba(62, 88, 20, 0) 100%);
+}
+
+.panel-coffee::after {
+    background: linear-gradient(to top, rgba(42, 27, 20, 0.95) 0%, rgba(42, 27, 20, 0.4) 55%, rgba(42, 27, 20, 0) 100%);
+}
+
+.hero-panel > div {
+    position: relative;
+    z-index: 1;
+    max-width: 26rem;
+}
+
+/* The big words "Matcha" and "Coffee": the main visual element of the page */
+.hero-word {
+    font-size: clamp(3.5rem, 11vw, 8rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+}
+
+.hero-panel p {
+    font-size: 1.05rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Strip under the hero */
+.hero-strip {
+    background-color: var(--foam);
+    border-bottom: 1px solid var(--line);
+    padding: 1.25rem 0;
+}
+
+.hero-strip p {
+    margin: 0;
+}
+
+/* ---------- 5. Category tabs ---------- */
+.category-tabs {
+    display: flex;
+    gap: 1.75rem;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    margin-bottom: 2rem;
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: 0.75rem 0;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+}
+
+.tab:hover {
+    color: var(--roast);
+}
+
+/* Added with :class on the selected category (LESSON 7) */
+.tab.active {
+    color: var(--roast);
+    border-bottom-color: var(--matcha);
+}
+
+/* ---------- 6. Products ---------- */
+.product {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    height: 100%;
+}
+
+.product-photo {
+    background-color: var(--foam);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.product-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.3s;
+}
+
+/* Added with :class when the variant is out of stock (LESSON 7) */
+.out-of-stock-img {
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+.product-name {
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.product-price {
+    font-weight: 700;
+    font-size: 1.05rem;
+    white-space: nowrap;
+}
+
+.product-desc {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+.stock {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.stock-in {
+    color: #4d6b1c;
+}
+
+.stock-low {
+    color: #9a5b00;
+}
+
+.stock-out {
+    color: #a3301f;
+}
+
+/* Size / color buttons */
+.variant {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background-color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--roast);
+}
+
+.variant:hover {
+    border-color: var(--roast);
+}
+
+/* Added with :class on the selected variant (LESSON 7) */
+.variant.active {
+    border-color: var(--roast);
+    box-shadow: inset 0 0 0 1px var(--roast);
+}
+
+/* Its background color comes from :style="{ backgroundColor: variant.color }" */
+.color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.small-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: underline;
+    align-self: flex-start;
+}
+
+/* ---------- 7. Brew guide ---------- */
+.brew {
+    background-color: var(--roast);
+    color: #e9e2dc;
+}
+
+.brew h2,
+.brew h3 {
+    color: #ffffff;
+}
+
+.brew .section-intro {
+    color: #bcb0a7;
+}
+
+.brew-steps {
+    padding-left: 1.2rem;
+    margin: 0;
+}
+
+.brew-steps li {
+    margin-bottom: 0.5rem;
+}
+
+.brew-steps li::marker {
+    color: var(--matcha);
+    font-weight: 700;
+}
+
+/* ---------- 8. Reviews ---------- */
+.review {
+    border-left: 3px solid var(--matcha);
+    padding: 0.25rem 0 0.25rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.review p {
+    margin-bottom: 0.25rem;
+}
+
+/* The stars of a review: yellow (rating) or gray (the rest) */
+.stars {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.star-on {
+    color: #e0a100;
+}
+
+.star-off {
+    color: #d6d3cc;
+}
+
+/* The sticky form stops under the navbar */
+.form-sticky {
+    top: 90px;
+    z-index: 1;
+}
+
+.review-form {
+    background-color: var(--foam);
+    padding: 1.75rem;
+}
+
+/* ---------- Visit us (map) ---------- */
+.visit {
+    background-color: var(--foam);
+}
+
+.map {
+    border: 0;
+}
+
+/* ---------- 9. Cart (Bootstrap offcanvas) ---------- */
+.cart-panel {
+    --bs-offcanvas-width: 400px;
+    /* the panel stays visible while it slides out */
+    transition: transform 0.3s ease-in-out, visibility 0.3s;
+}
+
+.cart-panel img {
+    object-fit: cover;
+}
+
+/* ---------- 10. About page ---------- */
+.about-hero {
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    max-width: 14ch;
+}
+
+.story-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.value h3 {
+    font-size: 1.2rem;
+}
+
+.value {
+    border-top: 3px solid var(--matcha);
+    padding-top: 1rem;
+}
+
+/* Team: a colored square with the initials (background color with :style) */
+.initials {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 0.75rem;
+}
+
+.member-name {
+    font-size: 1.1rem;
+    margin-bottom: 0.1rem;
+}
+
+.professor {
+    background-color: var(--foam);
+    padding: 2rem;
+}
+
+.professor .initials {
+    width: 120px;
+    flex-shrink: 0;
+    margin: 0;
+    background-color: var(--matcha);
+}
+
+.lessons-list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* ---------- 11. Footer ---------- */
+.site-footer {
+    background-color: var(--roast);
+    color: #d8cec6;
+}
+
+.site-footer a {
+    color: #ffffff;
+}
+
+.site-footer h4 {
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.site-footer .wordmark {
+    color: #ffffff;
+    font-size: 1.5rem;
+}
+
+/* ---------- 12. Larger screens ---------- */
+@media (min-width: 768px) {
+    .split-hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-panel {
+        min-height: 78vh;
+        padding: 3rem;
+    }
+}
+
+/* Small phones: a smaller logo so the cart button stays on the same line */
+@media (max-width: 575.98px) {
+    .navbar .wordmark {
+        font-size: 1.05rem;
+    }
+
+    .cart-button {
+        padding: 0.25rem 0.6rem;
+    }
+}
+
+/* Users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
