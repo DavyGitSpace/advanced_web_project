@@ -1,16 +1,24 @@
+
 /*
-    main.js - Root Vue 3 application for index.html (Options API)
+    LESSON 2 - Creating the Vue App
+    ********************************
+    Vue.createApp({ }) receives an "options object".
+    We mount the app on <div id="app"> at the end of index.html:
+        const mountedApp = app.mount('#app')
 */
 const app = Vue.createApp({
     data() {
         return {
+            // LESSON 2 - Displaying data with {{ }} (text interpolation)
             shopName: 'Efrei Coffee Shop',
             tagline: 'Shipping is $7.99 anywhere in Canada. Club members never pay for shipping.',
 
+            // LESSON 3 - Attribute binding: used with :src and :href
             heroMatcha: 'img/hero-matcha.jpg',
             heroCoffee: 'img/hero-coffee.jpg',
             instagramUrl: 'https://www.instagram.com/',
 
+            // LESSON 3 - the map (Google Maps) is an <iframe> with :src="mapUrl"
             address: 'Queen St W & Spadina Ave, Toronto, ON',
             mapUrl: 'https://maps.google.com/maps?q=Queen%20St%20W%20%26%20Spadina%20Ave%2C%20Toronto%2C%20ON&z=16&output=embed',
             openingHours: [
@@ -18,15 +26,18 @@ const app = Vue.createApp({
                 { days: 'Saturday and Sunday', hours: '8 am to 6 pm' }
             ],
 
-            // Passed down to each <product-card> as a prop
+            // LESSON 9 - passed down to every <product-card> as a PROP
+            // LESSON 11 - controlled by a checkbox with v-model
             premium: false,
 
+            // Open / close the mobile menu and the cart (LESSON 6 + 7)
             menuOpen: false,
             cartOpen: false,
 
-            // Selected category: 'all', 'coffee', 'matcha', 'drinks' or 'gear'
+            // The selected category: 'all', 'coffee', 'matcha' or 'gear'
             activeCategory: 'all',
 
+            // LESSON 5 - List rendering with v-for
             navLinks: [
                 { label: 'Shop', href: '#shop' },
                 { label: 'Brew Guide', href: '#brew' },
@@ -43,7 +54,16 @@ const app = Vue.createApp({
                 { id: 'gear', label: 'Brewing gear' }
             ],
 
-            // Product catalog with variants (size, color or hot/iced)
+            /*
+                Our products:
+                *************
+                Every product has a list of "variants" (size or color).
+                Each variant has its own image, price and quantity (stock),
+                like the colors of the piano in our class example.
+                > quantity > 10       => "In stock"
+                > quantity 1 to 10    => "Almost sold out"
+                > quantity 0          => "Out of stock"
+            */
             products: [
                 // ---------------- COFFEE ----------------
                 {
@@ -282,8 +302,10 @@ const app = Vue.createApp({
                 }
             ],
 
+            // The shopping cart: the items added by <product-card>
             cart: [],
 
+            // The reviews: new ones are added by the <review-form> component (LESSON 10 + 11)
             reviews: [
                 { name: 'Sofia', product: 'Ethiopia Yirgacheffe', rating: 5, review: 'So floral and fruity! It tastes like tea with peaches.', recommend: 'Yes' },
                 { name: 'Karim', product: 'Ceremonial Matcha', rating: 4, review: 'Very smooth and not bitter at all. A bit expensive, but you only need 2 g per bowl.', recommend: 'Yes' },
@@ -296,27 +318,51 @@ const app = Vue.createApp({
                 { name: 'Chloe', product: 'Gooseneck Kettle', rating: 5, review: 'I can finally pour slowly. It looks great on the counter too.', recommend: 'Yes' }
             ]
         }
-    }, // end data()
+    },
 
+    /*
+        LESSON 6 - Event Handling
+        *************************
+        "methods" are the functions we call from our template with v-on (@click...)
+        or when one of our components emits a custom event.
+    */
     methods: {
         setCategory(categoryId) {
             this.activeCategory = categoryId;
         },
 
+        /*
+            LESSON 10 - Communicating events
+            ********************************
+            Runs when a <product-card> emits the "add-to-cart" event:
+                <product-card @add-to-cart="addToCart"></product-card>
+            "item" is the object sent with: this.$emit('add-to-cart', item)
+        */
         addToCart(item) {
             this.cart.push(item);
         },
 
+        // Runs when <cart-panel> emits "remove-from-cart" with the index of the item
         removeFromCart(index) {
+            // splice(index, 1) removes 1 element at this position
             this.cart.splice(index, 1);
         },
 
+        // Runs when <review-form> emits "review-submitted" with the new review
         addReview(review) {
             this.reviews.push(review);
         }
-    },
+    }, // end methods
 
+    /*
+        LESSON 8 - Computed Properties
+        ******************************
+        Values calculated from our data. Vue recalculates them automatically
+        when the data they use changes.
+        We use them like normal properties: {{ currentYear }} NOT {{ currentYear() }}
+    */
     computed: {
+        // The products of the selected category
         filteredProducts() {
             if (this.activeCategory === 'all') {
                 return this.products;
@@ -328,4 +374,4 @@ const app = Vue.createApp({
             return new Date().getFullYear();
         }
     }
-});
+}); 
