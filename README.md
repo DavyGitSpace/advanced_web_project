@@ -1,4 +1,4 @@
-# Efrei Coffee Shop
+# ☕🍵 Efrei Coffee Shop
 
 Front-end responsive website built with HTML, CSS, JavaScript, Vue 3 (CDN, Options API), and Bootstrap 5 CSS.
 
@@ -13,13 +13,24 @@ No build step or dependencies to install (Vue 3 and Bootstrap 5 are loaded via C
 
 ## Project structure
 
-- `index.html` - main shop page
-- `about.html` - story, team, and professor page
-- `css/styles.css` - custom styles and media queries on top of Bootstrap 5
-- `js/main.js` - root Vue app for the shop
-- `js/about.js` - Vue app for the About page
-- `js/components/` - `ProductCard.js`, `CartPanel.js`, `ReviewList.js`, `ReviewForm.js`
-- `img/` - hero, about, and product images
+```
+efrei-coffee-shop/
+├── index.html                  → the shop page (HTML template + mounting the app)
+├── about.html                  → the About page (our story, the team, the professor)
+├── css/
+│   └── styles.css              → our design on top of Bootstrap (colors, fonts, custom classes)
+├── js/
+│   ├── main.js                 → the ROOT Vue app of index.html (data, methods, computed)
+│   ├── about.js                → the Vue app of about.html
+│   └── components/
+│       ├── ProductCard.js      → <product-card>  one per product
+│       ├── CartPanel.js        → <cart-panel>    the shopping cart
+│       ├── ReviewList.js       → <review-list>   the list of reviews
+│       └── ReviewForm.js       → <review-form>   the review form (v-model)
+└── img/
+    ├── hero-matcha.jpg, hero-coffee.jpg, about-shop.jpg
+    └── products/               → one photo per product variant (size or color)
+```
 
 ## Vue.js concepts covered
 
@@ -35,15 +46,17 @@ Covers Vue Mastery's Intro to Vue 3 lessons 1 to 9 (plus 10 and 11):
 - Components & props (`product-card`, `cart-panel`, `review-list`, `review-form`)
 - Custom events (`$emit`) and two-way form bindings (`v-model`, `v-model.number`)
 
-## Team
+## 👥 Team
 
-- Davy Li (Team Coordinator)
-- Amira Belhabib
-- Clement Duflot
-- Damien Rodrigues
-- Matthieu Scordia
+| Name | Role |
+|------|------|
+| Davy Li | Front-end developer |
+| Amira Belhabib | Front-end developer |
+| Clement Duflot | Front-end developer |
+| Damien Rodrigues | Front-end developer |
+| Matthieu Scordia | Front-end developer |
 
-Professor: Anmar Jarjees
+**Professor:** Anmar Jarjees
 
 ## References
 
