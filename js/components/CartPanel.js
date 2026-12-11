@@ -1,5 +1,14 @@
 /*
-    <cart-panel> component - slide-over shopping cart
+    <cart-panel> component
+    **********************
+    The cart that slides in from the right (Bootstrap "offcanvas").
+
+    PROPS (LESSON 9):
+    - items => the list of items in the cart (it belongs to the root app)
+
+    EMITS (LESSON 10):
+    - 'close'            => close the cart
+    - 'remove-from-cart' => remove the item at this index
 */
 app.component('cart-panel', {
     props: {
@@ -20,10 +29,12 @@ app.component('cart-panel', {
         </div>
 
         <div class="offcanvas-body">
+            <!-- LESSON 4 - v-if / v-else -->
             <p v-if="items.length === 0" class="mt-4">Your cart is empty. Pick a coffee or a matcha in the shop.</p>
 
             <div v-else>
                 <ul class="list-group list-group-flush mb-3">
+                    <!-- LESSON 5 - v-for with the index (we need it to remove the item) -->
                     <li v-for="(item, index) in items" :key="index" class="list-group-item bg-transparent px-0 d-flex gap-3 align-items-center">
                         <img :src="item.image" :alt="item.name" width="60" height="60">
                         <div class="flex-grow-1">
@@ -37,6 +48,7 @@ app.component('cart-panel', {
                     </li>
                 </ul>
 
+                <!-- LESSON 8 - "total" is a computed property -->
                 <p class="d-flex justify-content-between fs-5 fw-bold">
                     <span>Total</span>
                     <span>{{ '$' + total.toFixed(2) }}</span>
@@ -56,6 +68,7 @@ app.component('cart-panel', {
     },
 
     computed: {
+        // Adds the prices of all the items
         total() {
             let sum = 0;
             for (let item of this.items) {

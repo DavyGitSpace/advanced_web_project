@@ -15,7 +15,7 @@
 <body>
     <div id="app" v-cloak>
 
-        <!-- Navbar -->
+        <!-- ================= NAVBAR (same as index.html, without the cart) ================= -->
         <nav class="navbar navbar-expand-lg sticky-top site-header">
             <div class="container">
                 <a href="index.html" class="navbar-brand wordmark">{{ shopName }}</a>
@@ -27,6 +27,7 @@
                 <div class="collapse navbar-collapse" :class="{ show: menuOpen }">
                     <ul class="navbar-nav ms-auto">
                         <li v-for="link in navLinks" :key="link.href" class="nav-item">
+                            <!-- LESSON 7 - the current page gets the "active" class -->
                             <a class="nav-link" :class="{ active: link.active }" :href="link.href"
                                 @click="menuOpen = false">{{ link.label }}</a>
                         </li>
@@ -36,7 +37,7 @@
         </nav>
 
         <main>
-            <!-- Intro -->
+            <!-- ================= INTRO ================= -->
             <section class="about-hero">
                 <div class="container">
                     <h1>A coffee shop for coffee people and matcha people.</h1>
@@ -47,7 +48,7 @@
                 </div>
             </section>
 
-            <!-- Our story -->
+            <!-- ================= OUR STORY ================= -->
             <section class="py-5">
                 <div class="container">
                     <div class="row align-items-center g-4 g-lg-5">
@@ -68,6 +69,7 @@
                         </div>
                     </div>
 
+                    <!-- LESSON 5 - v-for -->
                     <div class="row row-cols-1 row-cols-md-3 g-4 mt-4">
                         <div v-for="value in values" :key="value.title" class="col">
                             <div class="value">
@@ -79,22 +81,27 @@
                 </div>
             </section>
 
-            <!-- The team -->
+            <!-- ================= THE TEAM ================= -->
             <section id="team" class="py-5">
                 <div class="container">
                     <h2 class="section-title">The team</h2>
+                    <!-- LESSON 8 - teamCount is a computed property -->
                     <p class="section-intro mb-4">{{ teamCount }} students, one project.</p>
 
+                    <!-- Responsive grid: 2 per row on phones, 3 on laptops, 5 on large screens -->
                     <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-4">
+                        <!-- LESSON 5 - v-for -->
                         <div v-for="member in team" :key="member.name" class="col">
+                            <!-- LESSON 7 - :style gives each square its own background color -->
                             <div class="initials" :style="{ backgroundColor: member.color }">{{ member.initials }}</div>
                             <h3 class="member-name">{{ member.name }}</h3>
                             <p class="small text-body-secondary mb-1">{{ member.role }}</p>
+                            <!-- LESSON 4 - v-if: only the coordinator gets this line -->
                             <p v-if="member.coordinator" class="small fw-bold text-success mb-0">Team coordinator</p>
                         </div>
                     </div>
 
-                    <!-- Professor -->
+                    <!-- ================= THE PROFESSOR ================= -->
                     <div class="professor d-flex flex-column flex-sm-row align-items-sm-center gap-4 mt-5">
                         <div class="initials">{{ professor.initials }}</div>
                         <div>
@@ -109,7 +116,7 @@
 
         </main>
 
-        <!-- Footer -->
+        <!-- ================= FOOTER ================= -->
         <footer id="contact" class="site-footer py-5">
             <div class="container">
                 <div class="row row-cols-1 row-cols-md-3 g-4">
