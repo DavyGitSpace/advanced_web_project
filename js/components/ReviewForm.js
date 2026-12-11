@@ -1,8 +1,20 @@
 /*
-    <review-form> component - form to submit a new review
+    LESSON 11 - Forms & v-model
+    ***************************
+    v-model creates a TWO-WAY binding between a form field and our data:
+    - when the user types, the data changes
+    - when the data changes (ex: we empty it after submit), the field changes too
+
+    v-model.number => converts the value to a number (for the rating)
+
+    @submit.prevent => calls onSubmit() and stops the page from reloading
+
+    When the form is complete, the component EMITS the new review
+    to the root app (LESSON 10), which adds it to the "reviews" array.
 */
 app.component('review-form', {
     props: {
+        // The products, to fill the <select> (LESSON 9)
         products: {
             type: Array,
             required: true
@@ -67,6 +79,7 @@ app.component('review-form', {
 
     methods: {
         onSubmit() {
+            // If one field is empty, we stop here
             if (this.name === '' || this.product === '' || this.review === '' || this.rating === null || this.recommend === null) {
                 alert('Review is incomplete. Please fill out every field.');
                 return;
@@ -80,8 +93,10 @@ app.component('review-form', {
                 recommend: this.recommend
             };
 
+            // LESSON 10 - send the review to the parent (main.js => addReview)
             this.$emit('review-submitted', productReview);
 
+            // Empty the form (thanks to v-model, the fields are emptied too)
             this.name = '';
             this.product = '';
             this.review = '';
