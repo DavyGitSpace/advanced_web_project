@@ -1,5 +1,8 @@
 /*
-    about.js - Vue app for about.html
+    about.js
+    ********
+    A second, small Vue app for the "About" page (about.html).
+    Each HTML page has its own Vue application, mounted on its own <div id="app">.
 */
 const app = Vue.createApp({
     data() {
@@ -22,9 +25,14 @@ const app = Vue.createApp({
                 { title: 'The right tools', text: 'Scale, dripper, kettle, whisk: the same gear a barista uses, explained in our brew guide.' }
             ],
 
-            // Set coordinator: true on the member submitting the repo
+            /*
+                The team
+                ********
+                Set "coordinator: true" for the team coordinator:
+                a badge will appear on their card (v-if).
+            */
             team: [
-                { name: 'Davy Li', initials: 'DL', color: '#2a1b14', role: 'Front-end developer', coordinator: true },
+                { name: 'Davy Li', initials: 'DL', color: '#2a1b14', role: 'Front-end developer', coordinator: false },
                 { name: 'Amira Belhabib', initials: 'AB', color: '#7fa83a', role: 'Front-end developer', coordinator: false },
                 { name: 'Clement Duflot', initials: 'CD', color: '#8a5a3c', role: 'Front-end developer', coordinator: false },
                 { name: 'Damien Rodrigues', initials: 'DR', color: '#4d6b1c', role: 'Front-end developer', coordinator: false },
