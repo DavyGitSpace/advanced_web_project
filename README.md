@@ -50,7 +50,7 @@ Covers Vue Mastery's Intro to Vue 3 lessons 1 to 9 (plus 10 and 11):
 
 | Name | Role |
 |------|------|
-| Davy Li | Front-end developer |
+| Davy Li | Team Coordinator |
 | Amira Belhabib | Front-end developer |
 | Clement Duflot | Front-end developer |
 | Damien Rodrigues | Front-end developer |
